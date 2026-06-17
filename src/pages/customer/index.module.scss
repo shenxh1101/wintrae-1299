@@ -1,0 +1,400 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  padding: $spacing-md $page-padding $spacing-xl;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, $color-bg-page 100%);
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  background: $color-bg-card;
+  border-radius: 40rpx;
+  padding: 0 $spacing-lg;
+  border: 1rpx solid $color-border;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .searchIcon {
+    font-size: $font-size-lg;
+    color: $color-text-tertiary;
+    margin-right: $spacing-sm;
+  }
+
+  .searchInput {
+    flex: 1;
+    height: 100%;
+    font-size: $font-size-md;
+    color: $color-text-primary;
+    background: transparent;
+  }
+}
+
+.statsBar {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  .statItem {
+    flex: 1;
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-md;
+    text-align: center;
+    box-shadow: $shadow-card;
+
+    .statValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      line-height: 1.2;
+    }
+
+    .statLabel {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      margin-top: 4rpx;
+    }
+  }
+}
+
+.tabBar {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xs;
+  margin-bottom: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .tabItem {
+    @include button-reset;
+    flex: 1;
+    height: 72rpx;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    background: transparent;
+    border: none;
+    transition: all $transition-base;
+
+    &.active {
+      background: $color-primary;
+      color: $color-text-white;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.customerList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.customerCard {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .avatar {
+    width: 96rpx;
+    height: 96rpx;
+    border-radius: 48rpx;
+    margin-right: $spacing-md;
+    background: $color-bg-hover;
+  }
+
+  .customerInfo {
+    flex: 1;
+    min-width: 0;
+
+    .customerHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4rpx;
+
+      .customerName {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        @include text-ellipsis;
+      }
+
+      .customerPhone {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+      }
+    }
+
+    .customerMeta {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+
+      .metaItem {
+        @include text-ellipsis;
+      }
+    }
+
+    .latestPurchase {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-top: $spacing-xs;
+      @include text-ellipsis;
+    }
+  }
+
+  .arrow {
+    color: $color-text-tertiary;
+    font-size: $font-size-lg;
+    margin-left: $spacing-sm;
+    display: flex;
+    align-items: center;
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xxl * 2;
+
+  .emptyIcon {
+    font-size: 120rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  .emptyText {
+    font-size: $font-size-md;
+    color: $color-text-tertiary;
+  }
+}
+
+.detailModal {
+  .modalHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-xl;
+
+    .detailAvatar {
+      width: 120rpx;
+      height: 120rpx;
+      border-radius: 60rpx;
+      margin-right: $spacing-lg;
+    }
+
+    .detailInfo {
+      flex: 1;
+
+      .detailName {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+
+      .detailPhone {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-top: 4rpx;
+      }
+    }
+  }
+
+  .section {
+    margin-bottom: $spacing-lg;
+
+    .sectionTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-md;
+      display: flex;
+      align-items: center;
+
+      .sectionIcon {
+        margin-right: $spacing-sm;
+      }
+    }
+  }
+
+  .purchaseItem {
+    background: $color-bg-hover;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-sm;
+
+    .purchaseHeader {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4rpx;
+
+      .plantName {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-text-primary;
+      }
+
+      .purchaseDate {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+    }
+
+    .purchaseInfo {
+      display: flex;
+      justify-content: space-between;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+
+      .price {
+        color: $color-price;
+        font-weight: $font-weight-semibold;
+      }
+    }
+
+    .careAdvice {
+      background: $color-tag-bg;
+      color: $color-tag-text;
+      font-size: $font-size-xs;
+      padding: $spacing-sm;
+      border-radius: $radius-sm;
+      margin-top: $spacing-sm;
+    }
+  }
+
+  .returnItem {
+    background: #FFF3E0;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-sm;
+
+    .returnHeader {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4rpx;
+
+      .plantName {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-text-primary;
+      }
+
+      .status {
+        font-size: $font-size-xs;
+        padding: 4rpx 12rpx;
+        border-radius: 8rpx;
+
+        &.pending {
+          background: #FFE0B2;
+          color: #E65100;
+        }
+
+        &.processed {
+          background: #C8E6C9;
+          color: #2E7D32;
+        }
+      }
+    }
+
+    .returnReason {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: $spacing-xs;
+    }
+
+    .returnActions {
+      display: flex;
+      gap: $spacing-sm;
+      margin-top: $spacing-sm;
+
+      .actionBtn {
+        @include button-reset;
+        flex: 1;
+        height: 56rpx;
+        border-radius: 28rpx;
+        font-size: $font-size-xs;
+        border: none;
+        background: $color-primary;
+        color: $color-text-white;
+      }
+    }
+  }
+
+  .followUpItem {
+    background: $color-bg-hover;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    margin-bottom: $spacing-sm;
+
+    .followUpContent {
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+      line-height: 1.6;
+    }
+
+    .followUpMeta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: $spacing-sm;
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+
+      .nextFollowUp {
+        color: $color-warning;
+      }
+    }
+  }
+
+  .addSection {
+    display: flex;
+    gap: $spacing-sm;
+    margin-top: $spacing-md;
+
+    .input {
+      flex: 1;
+      height: 72rpx;
+      padding: 0 $spacing-md;
+      background: $color-bg-hover;
+      border-radius: $radius-md;
+      font-size: $font-size-sm;
+      border: none;
+    }
+
+    .addBtn {
+      @include button-reset;
+      width: 120rpx;
+      height: 72rpx;
+      border-radius: $radius-md;
+      background: $color-primary;
+      color: $color-text-white;
+      font-size: $font-size-sm;
+      border: none;
+    }
+  }
+
+  .closeBtn {
+    @include button-reset;
+    width: 100%;
+    height: 88rpx;
+    border-radius: 44rpx;
+    background: $color-bg-hover;
+    color: $color-text-secondary;
+    font-size: $font-size-md;
+    border: none;
+    margin-top: $spacing-lg;
+  }
+}

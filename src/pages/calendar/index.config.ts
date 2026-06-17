@@ -1,0 +1,4 @@
+export default definePageConfig({
+  navigationBarTitleText: '日程管理',
+  enablePullDownRefresh: true
+})

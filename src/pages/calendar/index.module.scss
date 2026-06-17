@@ -1,0 +1,363 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  padding: $spacing-md $page-padding $spacing-xl;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, $color-bg-page 100%);
+}
+
+.statsRow {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  .statCard {
+    flex: 1;
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-md;
+    text-align: center;
+    box-shadow: $shadow-card;
+    border-left: 6rpx solid $color-primary;
+
+    &.warning {
+      border-left-color: $color-warning;
+    }
+
+    &.danger {
+      border-left-color: $color-error;
+    }
+
+    .statIcon {
+      font-size: 36rpx;
+      margin-bottom: 4rpx;
+    }
+
+    .statValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      line-height: 1.2;
+    }
+
+    &.warning .statValue {
+      color: $color-warning;
+    }
+
+    &.danger .statValue {
+      color: $color-error;
+    }
+
+    .statLabel {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      margin-top: 4rpx;
+    }
+  }
+}
+
+.calendarView {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .calendarHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    .navBtn {
+      @include button-reset;
+      width: 56rpx;
+      height: 56rpx;
+      border-radius: 28rpx;
+      background: $color-bg-hover;
+      font-size: $font-size-lg;
+      color: $color-text-secondary;
+      border: none;
+
+      &:active {
+        background: $color-border;
+      }
+    }
+
+    .monthTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+  }
+
+  .weekDays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: $spacing-sm;
+
+    .weekDay {
+      text-align: center;
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      padding: $spacing-sm 0;
+    }
+  }
+
+  .daysGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4rpx;
+
+    .dayCell {
+      @include button-reset;
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: $radius-sm;
+      background: transparent;
+      border: none;
+      position: relative;
+      transition: all $transition-base;
+
+      .dayNumber {
+        font-size: $font-size-sm;
+        color: $color-text-primary;
+      }
+
+      .taskDot {
+        width: 8rpx;
+        height: 8rpx;
+        border-radius: 4rpx;
+        background: $color-primary;
+        margin-top: 4rpx;
+      }
+
+      &.hasDelivery .taskDot {
+        background: $color-warning;
+      }
+
+      &.hasOverdue .taskDot {
+        background: $color-error;
+      }
+
+      &.otherMonth .dayNumber {
+        color: $color-text-disabled;
+      }
+
+      &.today {
+        background: $color-primary;
+
+        .dayNumber {
+          color: $color-text-white;
+          font-weight: $font-weight-semibold;
+        }
+
+        .taskDot {
+          background: $color-text-white;
+        }
+      }
+
+      &.selected {
+        background: $color-primary-light;
+
+        .dayNumber {
+          color: $color-text-white;
+        }
+      }
+
+      &:active {
+        transform: scale(0.9);
+      }
+    }
+  }
+}
+
+.tabBar {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xs;
+  margin-bottom: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .tabItem {
+    @include button-reset;
+    flex: 1;
+    height: 72rpx;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    background: transparent;
+    border: none;
+    transition: all $transition-base;
+
+    .tabIcon {
+      margin-right: 4rpx;
+    }
+
+    &.active {
+      background: $color-primary;
+      color: $color-text-white;
+      font-weight: $font-weight-medium;
+    }
+  }
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.taskCard {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+
+  .typeBar {
+    width: 8rpx;
+    flex-shrink: 0;
+    background: $color-primary;
+
+    &.todo {
+      background: $color-info;
+    }
+
+    &.delivery {
+      background: $color-warning;
+    }
+
+    &.maintenance {
+      background: $color-primary;
+    }
+
+    &.overdue {
+      background: $color-error;
+    }
+  }
+
+  .taskContent {
+    flex: 1;
+    padding: $spacing-md;
+    min-width: 0;
+
+    .taskHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: $spacing-xs;
+
+      .taskTitle {
+        font-size: $font-size-md;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        @include text-ellipsis;
+      }
+
+      .typeTag {
+        flex-shrink: 0;
+        font-size: $font-size-xs;
+        padding: 4rpx 12rpx;
+        border-radius: 8rpx;
+
+        &.todo {
+          background: #E3F2FD;
+          color: #1565C0;
+        }
+
+        &.delivery {
+          background: #FFF3E0;
+          color: #E65100;
+        }
+
+        &.maintenance {
+          background: $color-tag-bg;
+          color: $color-tag-text;
+        }
+
+        &.overdue {
+          background: #FFEBEE;
+          color: $color-error;
+        }
+      }
+    }
+
+    .taskTime {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+
+      .timeItem {
+        display: flex;
+        align-items: center;
+
+        .timeIcon {
+          margin-right: 4rpx;
+        }
+      }
+    }
+
+    .taskDesc {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-top: $spacing-xs;
+      @include text-ellipsis-multi(2);
+    }
+
+    .taskActions {
+      display: flex;
+      gap: $spacing-sm;
+      margin-top: $spacing-md;
+
+      .actionBtn {
+        @include button-reset;
+        flex: 1;
+        height: 64rpx;
+        border-radius: 32rpx;
+        font-size: $font-size-sm;
+        border: none;
+        transition: all $transition-base;
+
+        &.complete {
+          background: $color-primary;
+          color: $color-text-white;
+        }
+
+        &.detail {
+          background: $color-bg-hover;
+          color: $color-text-secondary;
+        }
+
+        &:active {
+          transform: scale(0.96);
+        }
+      }
+    }
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xxl * 2;
+
+  .emptyIcon {
+    font-size: 120rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  .emptyText {
+    font-size: $font-size-md;
+    color: $color-text-tertiary;
+  }
+}

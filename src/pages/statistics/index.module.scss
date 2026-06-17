@@ -1,0 +1,313 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  padding: $spacing-md $page-padding $spacing-xl;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, $color-bg-page 100%);
+}
+
+.summaryCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+
+  .summaryCard {
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-card;
+
+    .summaryIcon {
+      font-size: 48rpx;
+      margin-bottom: $spacing-sm;
+    }
+
+    .summaryValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      line-height: 1.2;
+    }
+
+    .summaryLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: 4rpx;
+    }
+
+    &.warning .summaryValue {
+      color: $color-warning;
+    }
+
+    &.danger .summaryValue {
+      color: $color-error;
+    }
+  }
+}
+
+.section {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-lg;
+
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-lg;
+
+    .sectionTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+
+      .sectionIcon {
+        margin-right: $spacing-sm;
+      }
+    }
+  }
+}
+
+.rankingList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.rankingItem {
+  display: flex;
+  align-items: center;
+
+  .rank {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 24rpx;
+    background: $color-bg-hover;
+    color: $color-text-secondary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: $spacing-md;
+    flex-shrink: 0;
+
+    &.top1 {
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      color: #fff;
+    }
+
+    &.top2 {
+      background: linear-gradient(135deg, #C0C0C0 0%, #A8A8A8 100%);
+      color: #fff;
+    }
+
+    &.top3 {
+      background: linear-gradient(135deg, #CD7F32 0%, #B87333 100%);
+      color: #fff;
+    }
+  }
+
+  .itemContent {
+    flex: 1;
+    min-width: 0;
+
+    .itemName {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+      @include text-ellipsis;
+    }
+
+    .progressBar {
+      height: 12rpx;
+      background: $color-bg-hover;
+      border-radius: 6rpx;
+      margin-top: $spacing-xs;
+      overflow: hidden;
+
+      .progressFill {
+        height: 100%;
+        background: linear-gradient(90deg, $color-primary 0%, $color-primary-light 100%);
+        border-radius: 6rpx;
+      }
+    }
+  }
+
+  .itemValue {
+    margin-left: $spacing-md;
+    text-align: right;
+    flex-shrink: 0;
+
+    .mainValue {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .subValue {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-top: 2rpx;
+    }
+  }
+}
+
+.workloadChart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 240rpx;
+  padding: $spacing-md 0;
+  gap: $spacing-xs;
+
+  .chartBar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .barFill {
+      width: 100%;
+      max-width: 56rpx;
+      background: linear-gradient(180deg, $color-primary-light 0%, $color-primary 100%);
+      border-radius: $radius-xs $radius-xs 0 0;
+      transition: height $transition-base;
+      position: relative;
+
+      .barValue {
+        position: absolute;
+        top: -32rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        white-space: nowrap;
+      }
+    }
+
+    .barLabel {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-top: $spacing-sm;
+    }
+  }
+}
+
+.lossList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.lossItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background: #FFF3E0;
+  border-radius: $radius-md;
+
+  .lossInfo {
+    flex: 1;
+
+    .lossName {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+    }
+
+    .lossReason {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: 4rpx;
+    }
+  }
+
+  .lossCount {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-error;
+
+    .unit {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-normal;
+      color: $color-text-tertiary;
+      margin-left: 4rpx;
+    }
+  }
+}
+
+.afterSalesList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.afterSalesItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md;
+  background: #FFEBEE;
+  border-radius: $radius-md;
+
+  .problemName {
+    font-size: $font-size-md;
+    color: $color-text-primary;
+  }
+
+  .problemCount {
+    display: flex;
+    align-items: center;
+
+    .countValue {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-error;
+    }
+
+    .countUnit {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-left: 4rpx;
+    }
+
+    .countBar {
+      width: 120rpx;
+      height: 12rpx;
+      background: #FFCDD2;
+      border-radius: 6rpx;
+      margin-left: $spacing-md;
+      overflow: hidden;
+
+      .barFill {
+        height: 100%;
+        background: $color-error;
+        border-radius: 6rpx;
+      }
+    }
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xxl * 2;
+
+  .emptyIcon {
+    font-size: 120rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  .emptyText {
+    font-size: $font-size-md;
+    color: $color-text-tertiary;
+  }
+}

@@ -1,0 +1,502 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  padding: $spacing-md $page-padding $spacing-xl;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, $color-bg-page 100%);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  height: 80rpx;
+  background: $color-bg-card;
+  border-radius: 40rpx;
+  padding: 0 $spacing-lg;
+  border: 1rpx solid $color-border;
+  box-shadow: $shadow-card;
+
+  .searchIcon {
+    font-size: $font-size-lg;
+    color: $color-text-tertiary;
+    margin-right: $spacing-sm;
+  }
+
+  .searchInput {
+    flex: 1;
+    height: 100%;
+    font-size: $font-size-md;
+    color: $color-text-primary;
+    background: transparent;
+  }
+
+  .scanBtn {
+    @include button-reset;
+    height: 56rpx;
+    padding: 0 $spacing-md;
+    background: $color-tag-bg;
+    color: $color-tag-text;
+    border-radius: 28rpx;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    border: none;
+    white-space: nowrap;
+
+    &:active {
+      opacity: 0.8;
+      transform: scale(0.96);
+    }
+  }
+}
+
+.filterTabs {
+  display: flex;
+  gap: $spacing-sm;
+  overflow-x: auto;
+  padding-bottom: $spacing-xs;
+
+  @include scroll-x-container;
+
+  .filterTab {
+    @include scroll-x-item(auto);
+    @include button-reset;
+    height: 64rpx;
+    padding: 0 $spacing-lg;
+    background: $color-bg-card;
+    color: $color-text-secondary;
+    border-radius: 32rpx;
+    font-size: $font-size-sm;
+    border: 1rpx solid $color-border;
+    white-space: nowrap;
+    transition: all $transition-base;
+
+    &.active {
+      background: $color-primary;
+      color: $color-text-white;
+      border-color: $color-primary;
+    }
+
+    &:active {
+      opacity: 0.8;
+      transform: scale(0.96);
+    }
+  }
+}
+
+.statsBar {
+  display: flex;
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+
+  .statItem {
+    flex: 1;
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-md;
+    text-align: center;
+    box-shadow: $shadow-card;
+
+    .statValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      line-height: 1.2;
+    }
+
+    .statLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: $spacing-xs;
+    }
+
+    &.warning .statValue {
+      color: $color-warning;
+    }
+  }
+}
+
+.plantList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  padding-bottom: 160rpx;
+}
+
+.plantCard {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: $shadow-card-hover;
+  }
+
+  .plantImage {
+    width: 140rpx;
+    height: 140rpx;
+    border-radius: $radius-md;
+    flex-shrink: 0;
+    margin-right: $spacing-md;
+    background: $color-bg-hover;
+  }
+
+  .plantInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+
+    .plantHeader {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: $spacing-sm;
+
+      .plantName {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+        @include text-ellipsis;
+      }
+
+      .outOfStockTag {
+        flex-shrink: 0;
+        background: $color-out-of-stock;
+        color: $color-warning;
+        font-size: $font-size-xs;
+        padding: 6rpx 16rpx;
+        border-radius: $radius-xs;
+        font-weight: $font-weight-medium;
+      }
+    }
+
+    .plantSpec {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: $spacing-xs;
+      @include text-ellipsis;
+    }
+
+    .plantLocation {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-top: $spacing-xs;
+    }
+
+    .plantFooter {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: $spacing-sm;
+
+      .price {
+        font-size: $font-size-lg;
+        font-weight: $font-weight-bold;
+        color: $color-price;
+
+        .priceLabel {
+          font-size: $font-size-xs;
+          color: $color-text-tertiary;
+          font-weight: $font-weight-normal;
+          margin-right: 4rpx;
+        }
+      }
+
+      .quantity {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+
+        .quantityValue {
+          font-weight: $font-weight-semibold;
+          color: $color-primary;
+
+          &.low {
+            color: $color-warning;
+          }
+
+          &.zero {
+            color: $color-error;
+          }
+        }
+      }
+    }
+  }
+}
+
+.addBtn {
+  @include button-reset;
+  position: fixed;
+  right: $spacing-lg;
+  bottom: 140rpx;
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 56rpx;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  box-shadow: 0 4rpx 16rpx rgba(46, 125, 50, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-white;
+  font-size: 56rpx;
+  font-weight: $font-weight-light;
+  border: none;
+  z-index: 100;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.92);
+    box-shadow: 0 2rpx 8rpx rgba(46, 125, 50, 0.3);
+  }
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: $page-padding;
+}
+
+.modalContent {
+  width: 100%;
+  max-width: 686rpx;
+  max-height: 80vh;
+  background: $color-bg-card;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  overflow-y: auto;
+
+  .modalTitle {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    text-align: center;
+    margin-bottom: $spacing-xl;
+  }
+
+  .formItem {
+    margin-bottom: $spacing-lg;
+
+    .label {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-sm;
+      display: block;
+    }
+
+    .input {
+      width: 100%;
+      height: 80rpx;
+      padding: 0 $spacing-md;
+      background: $color-bg-hover;
+      border-radius: $radius-md;
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      border: none;
+      box-sizing: border-box;
+    }
+
+    .inputRow {
+      display: flex;
+      gap: $spacing-md;
+
+      .inputWrapper {
+        flex: 1;
+      }
+    }
+  }
+
+  .modalActions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+
+    .btn {
+      @include button-reset;
+      flex: 1;
+      height: 88rpx;
+      border-radius: 44rpx;
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      border: none;
+      transition: all $transition-base;
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      &.cancel {
+        background: $color-bg-hover;
+        color: $color-text-secondary;
+      }
+
+      &.confirm {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        color: $color-text-white;
+      }
+    }
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xxl * 2;
+
+  .emptyText {
+    font-size: $font-size-md;
+    color: $color-text-tertiary;
+    margin-top: $spacing-md;
+  }
+}
+
+.detailModal {
+  .detailHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-xl;
+
+    .detailImage {
+      width: 160rpx;
+      height: 160rpx;
+      border-radius: $radius-lg;
+      margin-right: $spacing-lg;
+    }
+
+    .detailInfo {
+      flex: 1;
+
+      .detailName {
+        font-size: $font-size-xl;
+        font-weight: $font-weight-semibold;
+        color: $color-text-primary;
+      }
+
+      .detailSpec {
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+        margin-top: $spacing-xs;
+      }
+    }
+  }
+
+  .detailGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    .gridItem {
+      background: $color-bg-hover;
+      border-radius: $radius-md;
+      padding: $spacing-md;
+
+      .gridLabel {
+        font-size: $font-size-xs;
+        color: $color-text-tertiary;
+      }
+
+      .gridValue {
+        font-size: $font-size-md;
+        font-weight: $font-weight-medium;
+        color: $color-text-primary;
+        margin-top: $spacing-xs;
+
+        &.price {
+          color: $color-price;
+        }
+
+        &.low {
+          color: $color-warning;
+        }
+      }
+    }
+  }
+
+  .careSection {
+    background: $color-tag-bg;
+    border-radius: $radius-md;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-lg;
+
+    .careTitle {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-tag-text;
+      margin-bottom: $spacing-md;
+    }
+
+    .careItems {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-md;
+
+      .careItem {
+        display: flex;
+        align-items: center;
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+
+        .careIcon {
+          margin-right: $spacing-xs;
+        }
+      }
+    }
+  }
+
+  .detailActions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+
+    .btn {
+      @include button-reset;
+      flex: 1;
+      height: 80rpx;
+      border-radius: 40rpx;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      border: none;
+      transition: all $transition-base;
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      &.edit {
+        background: $color-primary-light;
+        color: $color-text-white;
+      }
+
+      &.delete {
+        background: #FFEBEE;
+        color: $color-error;
+      }
+
+      &.close {
+        background: $color-bg-hover;
+        color: $color-text-secondary;
+      }
+    }
+  }
+}

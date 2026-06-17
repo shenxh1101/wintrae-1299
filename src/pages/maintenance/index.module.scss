@@ -1,0 +1,470 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  padding: $spacing-md $page-padding $spacing-xl;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E8F5E9 0%, $color-bg-page 100%);
+}
+
+.header {
+  margin-bottom: $spacing-lg;
+}
+
+.dateSelector {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+
+  .navBtn {
+    @include button-reset;
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 32rpx;
+    background: $color-bg-hover;
+    font-size: $font-size-lg;
+    border: none;
+    color: $color-text-secondary;
+    transition: all $transition-base;
+
+    &:active {
+      transform: scale(0.9);
+      background: $color-border;
+    }
+  }
+
+  .dateInfo {
+    text-align: center;
+
+    .dateMain {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .dateSub {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-top: 4rpx;
+    }
+  }
+}
+
+.statsRow {
+  display: flex;
+  gap: $spacing-md;
+
+  .statCard {
+    flex: 1;
+    background: $color-bg-card;
+    border-radius: $radius-lg;
+    padding: $spacing-md;
+    text-align: center;
+    box-shadow: $shadow-card;
+    border-left: 6rpx solid $color-primary;
+
+    &.warning {
+      border-left-color: $color-warning;
+    }
+
+    &.danger {
+      border-left-color: $color-error;
+    }
+
+    &.success {
+      border-left-color: $color-success;
+    }
+
+    .statIcon {
+      font-size: 36rpx;
+      margin-bottom: 4rpx;
+    }
+
+    .statValue {
+      font-size: $font-size-xxl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      line-height: 1.2;
+    }
+
+    &.warning .statValue {
+      color: $color-warning;
+    }
+
+    &.danger .statValue {
+      color: $color-error;
+    }
+
+    &.success .statValue {
+      color: $color-success;
+    }
+
+    .statLabel {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      margin-top: 4rpx;
+    }
+  }
+}
+
+.typeFilters {
+  display: flex;
+  gap: $spacing-sm;
+  overflow-x: auto;
+  padding-bottom: $spacing-xs;
+  margin-bottom: $spacing-lg;
+
+  @include scroll-x-container;
+
+  .filterItem {
+    @include scroll-x-item(auto);
+    @include button-reset;
+    height: 72rpx;
+    padding: 0 $spacing-lg;
+    background: $color-bg-card;
+    color: $color-text-secondary;
+    border-radius: 36rpx;
+    font-size: $font-size-sm;
+    border: 1rpx solid $color-border;
+    white-space: nowrap;
+    transition: all $transition-base;
+
+    .filterIcon {
+      margin-right: 8rpx;
+    }
+
+    &.active {
+      background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+      color: $color-text-white;
+      border-color: transparent;
+      box-shadow: 0 4rpx 12rpx rgba(46, 125, 50, 0.3);
+    }
+
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+}
+
+.taskSection {
+  margin-bottom: $spacing-lg;
+
+  .sectionTitle {
+    display: flex;
+    align-items: center;
+    margin-bottom: $spacing-md;
+
+    .titleText {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+
+    .titleCount {
+      background: $color-bg-hover;
+      color: $color-text-secondary;
+      font-size: $font-size-xs;
+      padding: 4rpx 16rpx;
+      border-radius: 16rpx;
+      margin-left: $spacing-sm;
+    }
+  }
+}
+
+.taskList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.taskCard {
+  display: flex;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .statusBar {
+    width: 8rpx;
+    flex-shrink: 0;
+    background: $color-border;
+
+    &.overdue {
+      background: $color-error;
+    }
+
+    &.pending {
+      background: $color-warning;
+    }
+
+    &.completed {
+      background: $color-success;
+    }
+  }
+
+  .taskContent {
+    flex: 1;
+    padding: $spacing-md;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    .taskInfo {
+      flex: 1;
+      min-width: 0;
+
+      .taskHeader {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-xs;
+
+        .plantName {
+          font-size: $font-size-md;
+          font-weight: $font-weight-semibold;
+          color: $color-text-primary;
+          @include text-ellipsis;
+        }
+
+        .typeTag {
+          flex-shrink: 0;
+          font-size: $font-size-xs;
+          padding: 4rpx 12rpx;
+          border-radius: 8rpx;
+          background: $color-tag-bg;
+          color: $color-tag-text;
+        }
+      }
+
+      .taskMeta {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        font-size: $font-size-sm;
+        color: $color-text-secondary;
+
+        .metaItem {
+          display: flex;
+          align-items: center;
+
+          .metaIcon {
+            margin-right: 4rpx;
+          }
+        }
+      }
+
+      .taskNote {
+        font-size: $font-size-sm;
+        color: $color-text-tertiary;
+        margin-top: $spacing-xs;
+        @include text-ellipsis-multi(1);
+      }
+
+      .taskPhoto {
+        width: 80rpx;
+        height: 80rpx;
+        border-radius: $radius-sm;
+        margin-top: $spacing-sm;
+      }
+    }
+
+    .checkBtn {
+      @include button-reset;
+      width: 56rpx;
+      height: 56rpx;
+      border-radius: 28rpx;
+      border: 3rpx solid $color-border;
+      background: transparent;
+      font-size: $font-size-md;
+      color: transparent;
+      margin-left: $spacing-md;
+      flex-shrink: 0;
+      transition: all $transition-base;
+
+      &.checked {
+        background: $color-success;
+        border-color: $color-success;
+        color: $color-text-white;
+      }
+
+      &.disabled {
+        opacity: 0.5;
+      }
+
+      &:active:not(.disabled) {
+        transform: scale(0.9);
+      }
+    }
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xxl * 2;
+
+  .emptyIcon {
+    font-size: 120rpx;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+
+  .emptyText {
+    font-size: $font-size-md;
+    color: $color-text-tertiary;
+  }
+}
+
+.checkinModal {
+  .modalTitle {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    text-align: center;
+    margin-bottom: $spacing-lg;
+  }
+
+  .taskSummary {
+    background: $color-tag-bg;
+    border-radius: $radius-md;
+    padding: $spacing-lg;
+    margin-bottom: $spacing-lg;
+
+    .summaryPlant {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-tag-text;
+    }
+
+    .summaryType {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-top: $spacing-xs;
+    }
+  }
+
+  .formItem {
+    margin-bottom: $spacing-lg;
+
+    .label {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-sm;
+      display: block;
+    }
+
+    .textarea {
+      width: 100%;
+      height: 160rpx;
+      padding: $spacing-md;
+      background: $color-bg-hover;
+      border-radius: $radius-md;
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      border: none;
+      box-sizing: border-box;
+    }
+  }
+
+  .photoSection {
+    margin-bottom: $spacing-lg;
+
+    .photoLabel {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      margin-bottom: $spacing-sm;
+      display: block;
+    }
+
+    .photoGrid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $spacing-sm;
+
+      .photoItem {
+        width: 160rpx;
+        height: 160rpx;
+        border-radius: $radius-md;
+        position: relative;
+
+        .photoImg {
+          width: 100%;
+          height: 100%;
+          border-radius: $radius-md;
+        }
+
+        .removeBtn {
+          @include button-reset;
+          position: absolute;
+          top: -8rpx;
+          right: -8rpx;
+          width: 40rpx;
+          height: 40rpx;
+          border-radius: 20rpx;
+          background: $color-error;
+          color: $color-text-white;
+          font-size: $font-size-xs;
+          border: none;
+        }
+      }
+
+      .addPhotoBtn {
+        @include button-reset;
+        width: 160rpx;
+        height: 160rpx;
+        border-radius: $radius-md;
+        background: $color-bg-hover;
+        border: 2rpx dashed $color-border;
+        font-size: 48rpx;
+        color: $color-text-tertiary;
+        border: none;
+
+        &:active {
+          background: $color-border;
+        }
+      }
+    }
+  }
+
+  .modalActions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-xl;
+
+    .btn {
+      @include button-reset;
+      flex: 1;
+      height: 88rpx;
+      border-radius: 44rpx;
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      border: none;
+      transition: all $transition-base;
+
+      &:active {
+        transform: scale(0.96);
+      }
+
+      &.cancel {
+        background: $color-bg-hover;
+        color: $color-text-secondary;
+      }
+
+      &.confirm {
+        background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+        color: $color-text-white;
+      }
+    }
+  }
+}
